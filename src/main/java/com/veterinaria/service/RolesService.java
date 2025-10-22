@@ -1,0 +1,31 @@
+package com.veterinaria.service;
+
+import com.veterinaria.model.Roles;
+import com.veterinaria.repository.RolesRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+import java.util.Optional;
+
+@Service
+public class RolesService {
+
+    @Autowired
+    private RolesRepository repository;
+
+    public Optional<Roles> getById(Long id) {
+        return repository.findById(id);
+    }
+    public List<Roles> get() { return repository.findAll(); }
+    public Roles save(Roles roles) { return repository.save(roles); }
+    public void delete(Long id) { repository.deleteById(id); }
+    public Roles update(Long id, Roles roles) {
+        return repository.findById(id)
+                .map(c -> {
+                    c.setName(roles.getName());
+                    return repository.save(c);
+                })
+                .orElseThrow(() -> new RuntimeException("Rol no encontrado"));
+    }
+}
